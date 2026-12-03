@@ -12,8 +12,9 @@ This repository contains two Python data-analysis and modeling notebooks develop
 | File | Description |
 | :--- | :--- |
 | `Q1_neural_spikes.ipynb` | Question 1 notebook (Sections A–D): neural spike-train models, raster & ISI analysis, black-box unit tests, and multi-seed realizations. |
-| `Q2_laptop_analysis.ipynb` | Question 2 notebook (Sections A–C): data quality audit, cleaning/standardization, configuration deduplication, and price/spec analysis. |
+| `Q2_laptop_analysis.ipynb` | Question 2 notebook (Sections A–E): data quality audit, cleaning/standardization, configuration deduplication, price/spec analysis, outlier sensitivity check, and scientific interpretation. |
 | `laptop_price_dataset .csv` | Input dataset for Question 2 (1,275 laptop listings across 15 hardware, software, and price columns). |
+| `figures/` | Extracted PNG visualizations from `Q1_neural_spikes.ipynb` (`q1_*.png`) and `Q2_laptop_analysis.ipynb` (`q2_*.png`). |
 | `requirements.txt` | Pinned Python dependencies required to run and execute both notebooks. |
 
 ---
@@ -33,7 +34,9 @@ This repository contains two Python data-analysis and modeling notebooks develop
 - **C. Data Investigation:**
   1. **RAM vs. Price:** Group summaries, Pearson correlation, and price distributions across RAM tiers.
   2. **CPU Speed vs. Weight:** Performance-portability relationship (`CPU_Frequency (GHz)` vs. `Weight (kg)`) with price context.
-  3. **Price Differences & Outliers by Company:** Brand-level price distributions, box plots, and outlier identification.
+  3. **Price Differences & Outliers by Company:** Brand-level price distributions, box plots, and within-company z-score outlier identification.
+- **D. Investigate Unusual Observations:** Screens numerical features and `Price (Euro)` using Tukey's `1.5 × IQR` rule, inspects high-priced gaming/workstation configurations, and runs a sensitivity comparison (`All configurations` vs. `Excluding IQR price outliers`) on mean/median price and the RAM–price relationship.
+- **E. Scientific Interpretation:** Summarizes observed findings, what the descriptive evidence supports, and what cannot be concluded (observational vs. causal limits, confounding hardware/brand factors, screening thresholds, and dataset scope).
 
 ---
 
